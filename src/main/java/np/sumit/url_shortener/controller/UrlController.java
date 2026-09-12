@@ -77,4 +77,10 @@ public class UrlController {
         return ResponseEntity
                 .ok(urlService.getUrlClicksStats(shortCode));
     }
+
+    @GetMapping("/my")
+    public ResponseEntity<List<UrlResponse>> getMyUrls() {
+        return ResponseEntity
+                .ok(urlService.getMyUrls());
+    }
 }

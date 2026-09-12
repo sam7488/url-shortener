@@ -176,4 +176,15 @@ public class UrlService {
         );
 
     }
+
+    public List<UrlResponse> getMyUrls() {
+        User currentUser = currentUserService.getCurrentUser();
+
+        List<Url> urls = urlRepository.findAllByUser(currentUser);
+
+        return urls
+                .stream()
+                .map(urlMapper::toResponse)
+                .toList();
+    }
 }
