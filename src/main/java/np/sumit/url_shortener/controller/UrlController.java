@@ -1,5 +1,6 @@
 package np.sumit.url_shortener.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -12,13 +13,15 @@ import np.sumit.url_shortener.service.RateLimitService;
 import np.sumit.url_shortener.service.UrlService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.util.List;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
-@RequestMapping("/api/short-url")
+@RequestMapping("/api/urls")
 @RequiredArgsConstructor
 public class UrlController {
 
@@ -62,12 +65,14 @@ public class UrlController {
     }
 
     @GetMapping("/{shortCode}/stats")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<UrlClicksStatsResponse>> getUrlStats(@PathVariable String shortCode) {
         return ResponseEntity
                 .ok(urlService.getUrlStats(shortCode));
     }
 
     @GetMapping("/{shortCode}/clicks")
+    @PreAuthorize("hasRole('USER')")
     public ResponseEntity<OwnedUrlClickStatsResponse> getUrlClicksStats(@PathVariable String shortCode) {
         return ResponseEntity
                 .ok(urlService.getUrlClicksStats(shortCode));

@@ -54,6 +54,8 @@ public class UrlControllerTest {
     @MockitoBean
     private UrlService urlService;
 
+    private final String BASE_URL = "/api/urls";
+
     @Test
     void shouldCreateUrlWithoutUser() throws Exception {
 
@@ -74,7 +76,7 @@ public class UrlControllerTest {
                 .thenReturn(true);
 
         mockMvc.perform(
-                        post("/api/short-url")
+                        post(BASE_URL)
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(objectMapper.writeValueAsString(request))
                 )
@@ -96,7 +98,7 @@ public class UrlControllerTest {
                 new CreateShortUrlRequest("google.com");
 
         mockMvc.perform(
-                        post("/api/short-url")
+                        post(BASE_URL)
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(objectMapper.writeValueAsString(request))
                 )
@@ -116,7 +118,7 @@ public class UrlControllerTest {
         )).thenReturn(originalUrl);
 
         mockMvc.perform(
-                get("/api/short-url/" + shortCode)
+                get(BASE_URL + "/" + shortCode)
         ).andExpect(status().isFound())
                 .andExpect(header().string("Location", originalUrl));
     }
@@ -125,14 +127,14 @@ public class UrlControllerTest {
     @WithMockUser(roles = "USER")
     void getUrlStats_shouldThrowForbidden() throws Exception {
         mockMvc.perform(
-                get("/api/short-url/fghkdg/stats")
+                get( BASE_URL + "/fghkdg/stats")
         ).andExpect(status().isForbidden());
     }
 
     @Test
     void getUrlStats_shouldThrowUnauthorized() throws Exception {
         mockMvc.perform(
-                get("/api/short-url/fghkdg/stats")
+                get(BASE_URL + "/fghkdg/stats")
         ).andExpect(status().isUnauthorized());
     }
 
@@ -154,7 +156,7 @@ public class UrlControllerTest {
                 .thenReturn(response);
 
         mockMvc.perform(
-                        get("/api/short-url/" + shortCode + "/stats")
+                        get(BASE_URL + "/" + shortCode + "/stats")
                 )
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].user").value("user@example.com"))
@@ -166,7 +168,7 @@ public class UrlControllerTest {
     @Test
     void getUrlClicksStats_shouldThrowUnauthorized() throws Exception {
         mockMvc.perform(
-                get("/api/short-url/fajskd/clicks")
+                get(BASE_URL + "/fajskd/clicks")
         ).andExpect(status().isUnauthorized());
     }
 
@@ -190,7 +192,7 @@ public class UrlControllerTest {
                 .thenReturn(response);
 
         MvcResult result = mockMvc.perform(
-                        get("/api/short-url/" + shortCode + "/clicks")
+                        get(BASE_URL + "/" + shortCode + "/clicks")
                 )
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalUrlClicks").value(1))

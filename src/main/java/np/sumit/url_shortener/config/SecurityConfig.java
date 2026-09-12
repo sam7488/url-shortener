@@ -48,15 +48,15 @@ public class SecurityConfig {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/short-url/*/stats").hasRole("ADMIN")
-                        .requestMatchers("/api/short-url/*/clicks").hasRole("USER")
+                        .requestMatchers("/api/urls/*/stats").hasRole("ADMIN")
+                        .requestMatchers("/api/urls/*/clicks").hasRole("USER")
                         .requestMatchers(
                                 "/auth/login",
                                 "/auth/register",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**",
-                                "/api/short-url/**"
+                                "/api/urls/**"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
