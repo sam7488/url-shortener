@@ -61,15 +61,20 @@ public class UrlService {
     }
 
     private void validateUrl(String url) {
-        URI uri = URI.create(url);
+        try {
+            URI uri = URI.create(url);
 
-        if (uri.getScheme() == null ||
-                (!uri.getScheme().equalsIgnoreCase("http")
-                        && !uri.getScheme().equalsIgnoreCase("https"))) {
-            throw new InvalidUrlException("URL must use HTTP or HTTPS");
+            if (uri.getScheme() == null ||
+                    (!uri.getScheme().equalsIgnoreCase("http")
+                            && !uri.getScheme().equalsIgnoreCase("https"))) {
+                throw new InvalidUrlException("URL must use HTTP or HTTPS");
+            }
+
+            if (uri.getHost() == null) {
+                throw new InvalidUrlException("Invalid URL");
+            }
         }
-
-        if (uri.getHost() == null) {
+        catch (IllegalArgumentException e) {
             throw new InvalidUrlException("Invalid URL");
         }
     }
