@@ -36,7 +36,7 @@ public class CurrentUserService {
 
         return getOptionalCurrentUser()
                 .orElseThrow(() ->
-                        new UserNotFoundException("Authenticated user not found")
+                        new UserNotFoundException("User is not authenticated")
                 );
     }
 
